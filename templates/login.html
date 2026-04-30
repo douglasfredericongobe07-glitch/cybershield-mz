@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>CyberShield MZ - Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.login-container {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    padding: 35px;
+    border-radius: 16px;
+    width: 360px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.4);
+    text-align: center;
+    color: white;
+}
+
+.logo img {
+    width: 70px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-bottom: 25px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box span {
+    position: absolute;
+    right: 10px;
+    top: 12px;
+    font-size: 12px;
+    cursor: pointer;
+    color: #94a3b8;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #22c55e;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #16a34a;
+}
+
+.loading {
+    display: none;
+    font-size: 12px;
+    color: #93c5fd;
+    margin-top: 10px;
+}
+
+.error {
+    color: #f87171;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.footer {
+    font-size: 11px;
+    margin-top: 15px;
+    color: #94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="logo">
+        <img src="https://flagcdn.com/w80/mz.png" alt="Moçambique">
+    </div>
+
+    <h2>CyberShield MZ</h2>
+    <div class="subtitle">Plataforma de Cibersegurança</div>
+
+    <input type="text" id="username" placeholder="Usuário">
+
+    <div class="password-box">
+        <input type="password" id="password" placeholder="Senha">
+        <span onclick="togglePassword()">mostrar</span>
+    </div>
+
+    <button onclick="login()">Entrar</button>
+
+    <div class="loading" id="loading">Autenticando...</div>
+    <div class="error" id="error"></div>
+
+    <div class="footer">
+        República de Moçambique | Segurança Digital
+    </div>
+
+</div>
+
+<script>
+function togglePassword() {
+    const pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+
+async function login() {
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    const error = document.getElementById("error");
+    const loading = document.getElementById("loading");
+
+    error.innerText = "";
+    loading.style.display = "block";
+
+    if (!username || !password) {
+        loading.style.display = "none";
+        error.innerText = "Preencha todos os campos!";
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/login", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({username, password})
+        });
+
+        const data = await response.json();
+
+        loading.style.display = "none";
+
+        if (data.success) {
+            window.location.href = "/";
+        } else {
+            error.innerText = "Credenciais inválidas";
+        }
+
+    } catch (err) {
+        loading.style.display = "none";
+        error.innerText = "Erro de ligação ao servidor";
+    }
+}
+</script>
+
+</body>
+</html>

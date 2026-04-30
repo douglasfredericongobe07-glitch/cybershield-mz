@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CyberShield MZ | Dashboard Interativo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+
+        /* ==================== CORREÇÃO DA ACADEMY - LETRAS VISÍVEIS ==================== */
+    
+    /* Forçar cores dos textos na Academy */
+    #page-academy,
+    #page-academy * {
+        color: #333333 !important;
+    }
+    
+    #page-academy .hero h1,
+    #page-academy .hero p {
+        color: #1a5276 !important;
+    }
+    
+    #page-academy .stat-card {
+        background: linear-gradient(135deg, #1a5276, #2874a6) !important;
+    }
+    
+    #page-academy .stat-card * {
+        color: white !important;
+    }
+    
+    #page-academy .chart-wrapper {
+        background: rgba(255, 255, 255, 0.95) !important;
+    }
+    
+    #page-academy .chart-wrapper h3 {
+        color: #1a5276 !important;
+    }
+    
+    #page-academy .lesson-card {
+        background: #ffffff !important;
+        border: 1px solid #e0e0e0 !important;
+    }
+    
+    #page-academy .lesson-card strong,
+    #page-academy .lesson-card span {
+        color: #333333 !important;
+    }
+    
+    #page-academy .lesson-status {
+        color: #95a5a6 !important;
+    }
+    
+    #page-academy .lesson-status.completed {
+        color: #27ae60 !important;
+    }
+    
+    #page-academy .lesson-card p,
+    #page-academy .lesson-card li,
+    #page-academy .lesson-card div {
+        color: #555555 !important;
+    }
+    
+    #page-academy button {
+        background: #27ae60 !important;
+        color: white !important;
+    }
+    
+    #page-academy .glossary-item,
+    #page-academy [style*="background: #f8f9fa"] {
+        background: #f8f9fa !important;
+    }
+    
+    #page-academy .glossary-item strong,
+    #page-academy [style*="background: #f8f9fa"] strong {
+        color: #1a5276 !important;
+    }
+    
+    #page-academy .glossary-item p,
+    #page-academy [style*="background: #f8f9fa"] p {
+        color: #666666 !important;
+    }
+
+    /* ==================== CORREÇÃO DEFINITIVA DO HISTÓRICO ==================== */
+    .history-section,
+    .history-list,
+    .history-item,
+    .history-info,
+    .history-stats,
+    .history-actions {
+        background: #ffffff !important;
+        opacity: 1 !important;
+    }
+    
+    .history-item {
+        background: #ffffff !important;
+        border-left: 4px solid #3498db !important;
+        margin: 12px 0 !important;
+        padding: 20px !important;
+        border-radius: 12px !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        flex-wrap: wrap !important;
+        gap: 15px !important;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+    }
+    
+    .history-url {
+        color: #1a5276 !important;
+        font-weight: bold !important;
+        font-size: 14px !important;
+        text-decoration: none !important;
+        word-break: break-all !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    
+    .history-date {
+        color: #888888 !important;
+        font-size: 12px !important;
+        margin-top: 5px !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    
+    .history-stats .score {
+        color: #27ae60 !important;
+        font-weight: bold !important;
+        font-size: 13px !important;
+        opacity: 1 !important;
+    }
+    
+    .history-stats .critical {
+        color: #e74c3c !important;
+        font-weight: bold !important;
+        font-size: 13px !important;
+        opacity: 1 !important;
+    }
+    
+    .history-stats .warning {
+        color: #f39c12 !important;
+        font-weight: bold !important;
+        font-size: 13px !important;
+        opacity: 1 !important;
+    }
+    
+    .view-history-btn {
+        background: #3498db !important;
+        color: white !important;
+        border: none !important;
+        padding: 8px 15px !important;
+        border-radius: 6px !important;
+        cursor: pointer !important;
+        font-weight: 600 !important;
+        opacity: 1 !important;
+    }
+    
+    .view-history-btn:hover {
+        background: #2980b9 !important;
+        transform: translateY(-2px) !important;
+    }
+    
+    .pdf-history-btn {
+        background: #27ae60 !important;
+        color: white !important;
+        border: none !important;
+        padding: 8px 15px !important;
+        border-radius: 6px !important;
+        cursor: pointer !important;
+        font-weight: 600 !important;
+        opacity: 1 !important;
+    }
+    
+    .pdf-history-btn:hover {
+        background: #229954 !important;
+        transform: translateY(-2px) !important;
+    }
+    
+    .history-section p,
+    .history-section span,
+    .history-section div,
+    .history-section a,
+    .history-section strong {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    
+    .history-section h1 {
+        color: #1a5276 !important;
+        opacity: 1 !important;
+        font-size: 1.8rem !important;
+    }
+    
+    .loading {
+        color: #1a5276 !important;
+        text-align: center !important;
+        padding: 20px !important;
+        background: #f8f9fa !important;
+        border-radius: 12px !important;
+        opacity: 1 !important;
+    }
+
+    /* Estilos para a Academia */
+    .lesson-card {
+        transition: all 0.3s ease;
+    }
+
+    .lesson-card:hover {
+        transform: translateX(5px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .lesson-status.completed {
+        color: #27ae60 !important;
+    }
+
+    .lesson-status.in-progress {
+        color: #f39c12 !important;
+    }
+
+    .lesson-status.not-started {
+        color: #95a5a6 !important;
+    }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0f1c;
+            color: #eef2ff;
+            overflow-x: hidden;
+        }
+
+        .menu-toggle-btn {
+            position: fixed;
+            top: 1.2rem;
+            left: 1.2rem;
+            z-index: 1001;
+            background: #1f2a48;
+            border: none;
+            color: white;
+            font-size: 1.6rem;
+            padding: 0.7rem 1rem;
+            border-radius: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(31, 42, 72, 0.9);
+            border: 1px solid rgba(72, 187, 255, 0.3);
+        }
+
+        .menu-toggle-btn:hover {
+            background: #2a3a60;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(3px);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -280px;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(145deg, #0f1425 0%, #0a0e1a 100%);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+            transition: left 0.35s ease;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.5);
+            border-right: 1px solid rgba(56, 189, 248, 0.2);
+            padding: 1.5rem 0 2rem 0;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .sidebar.open {
+            left: 0;
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem 1rem 1.8rem;
+            border-bottom: 1px solid rgba(72, 187, 255, 0.2);
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #A5F0FF, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .sidebar-header p {
+            font-size: 0.7rem;
+            color: #8e9bbe;
+            margin-top: 4px;
+        }
+
+        .nav-menu {
+            flex: 1;
+            list-style: none;
+            padding: 0 0.8rem;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 0.8rem 1rem;
+            margin: 6px 0;
+            border-radius: 1rem;
+            color: #cbd5f0;
+            transition: all 0.2s;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .nav-item i {
+            width: 26px;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .nav-item.active {
+            background: rgba(59, 130, 246, 0.2);
+            color: #90e0ff;
+            border-left: 3px solid #3b82f6;
+        }
+
+        .nav-item:hover {
+            background: rgba(45, 85, 155, 0.3);
+            color: white;
+        }
+
+        .main-content {
+            margin-left: 0;
+            padding: 1.8rem 1.8rem 2rem;
+            max-width: 1400px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .title-section {
+            text-align: center;
+        }
+
+        .title-section h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #fff, #80c0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat-card {
+            background: rgba(18, 25, 45, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 1.8rem;
+            padding: 1.3rem 1.2rem;
+            border: 1px solid rgba(72, 187, 255, 0.2);
+        }
+
+        .stat-card h3 {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #a0b5e6;
+            margin-bottom: 0.7rem;
+        }
+
+        .stat-number {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #eef5ff;
+        }
+
+        .percent-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 0.5rem 0;
+        }
+
+        .chart-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .chart-box {
+            flex: 1;
+            min-width: 250px;
+            background: rgba(12, 18, 32, 0.65);
+            border-radius: 1.5rem;
+            padding: 1rem;
+            border: 1px solid #2d3a5e;
+        }
+
+        .chart-box canvas {
+            max-height: 260px;
+            width: 100%;
+        }
+
+        .recent-list {
+            background: rgba(10, 14, 26, 0.7);
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin-top: 0.8rem;
+        }
+
+        .recent-item {
+            background: #10172b;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-left: 4px solid #3b82f6;
+        }
+
+        .footer-note {
+            font-size: 0.75rem;
+            text-align: center;
+            margin-top: 2rem;
+            color: #6c7aa3;
+        }
+
+        .hero {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: #1a5276;
+            margin-bottom: 10px;
+        }
+
+        .scanner-form {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .url-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 1rem;
+            background: white;
+        }
+
+        .url-input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .scan-btn {
+            background: linear-gradient(135deg, #3498db, #2874a6);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .scan-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(52,152,219,0.4);
+        }
+
+        .scan-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .progress-container {
+            margin: 30px 0;
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background: #ecf0f1;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2874a6);
+            width: 0%;
+            transition: width 0.5s;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 15px;
+            color: #1a5276;
+            font-weight: 500;
+        }
+
+        .results {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 30px 0;
+            display: none;
+        }
+
+        .results.active {
+            display: block;
+        }
+
+        .security-score {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .score-value {
+            font-size: 4rem;
+            font-weight: bold;
+        }
+
+        .vulnerability-count {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .count-item {
+            flex: 1;
+            text-align: center;
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+        }
+
+        .count-critical { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .count-warning { background: linear-gradient(135deg, #f39c12, #e67e22); }
+        .count-safe { background: linear-gradient(135deg, #27ae60, #229954); }
+
+        .count-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .result-item {
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            background: #f9f9f9;
+            border-left: 5px solid;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .result-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .result-status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-safe { background: #d5f4e6; color: #27ae60; border-left-color: #27ae60; }
+        .status-warning { background: #fdebd0; color: #f39c12; border-left-color: #f39c12; }
+        .status-danger { background: #fadbd8; color: #e74c3c; border-left-color: #e74c3c; }
+
+        .result-details {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .recommendations {
+            background: #e8f4fc;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .recommendations ul {
+            padding-left: 25px;
+        }
+
+        .history-section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .history-list {
+            max-height: 600px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #1a5276, #2874a6);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4);
+        }
+
+        @media (max-width: 700px) {
+            .main-content { padding: 1.2rem; }
+            .stat-number { font-size: 2rem; }
+            .chart-row { flex-direction: column; }
+            .recent-item { flex-direction: column; align-items: flex-start; }
+            .dashboard-header { flex-direction: column; gap: 15px; }
+            .logout-btn { align-self: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay" id="overlay"></div>
+
+<button class="menu-toggle-btn" id="menuToggle">
+    <i class="fas fa-bars"></i>
+    <span>Menu</span>
+</button>
+
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h2>CyberShield MZ</h2>
+        <p>v3.0 • Proteção Avançada</p>
+    </div>
+    <ul class="nav-menu">
+        <li class="nav-item active" data-page="dashboard"><i class="fas fa-tachometer-alt"></i> Dashboard</li>
+        <li class="nav-item" data-page="scanner"><i class="fas fa-search"></i> Scanner</li>
+        <li class="nav-item" data-page="pentest"><i class="fas fa-fist-raised"></i> Teste de Penetração</li>
+        <li class="nav-item" data-page="history"><i class="fas fa-history"></i> Histórico</li>
+        <li class="nav-item" data-page="reports"><i class="fas fa-file-alt"></i> Relatórios</li>
+        <li class="nav-item" data-page="academy"><i class="fas fa-graduation-cap"></i> CyberShield Academy</li>
+    </ul>
+    <div style="padding: 1.5rem; text-align:center; color:#5a6e9a;">
+        <i class="fas fa-lock"></i> Sessão segura | {{ user }}
+    </div>
+</aside>
+
+<div class="main-content">
+    <!-- DASHBOARD -->
+    <div id="page-dashboard" class="page active">
+        <div class="dashboard-header">
+            <div style="width: 100px;"></div>
+            <div class="title-section">
+                <h1><i class="fas fa-chart-pie"></i> Central de Segurança</h1>
+                <p>Visão geral & tendências ativas - Dados reais dos scans</p>
+            </div>
+            <div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3><i class="fas fa-chart-simple"></i> TOTAL DE VERIFICAÇÕES</h3>
+                <div class="stat-number">{{ metrics.total_scans }}</div>
+                <div style="font-size:0.8rem; margin-top: 6px;">Scans realizados</div>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-percent"></i> SCORE MÉDIO</h3>
+                <div class="stat-number">{{ metrics.avg_score }}</div>
+                <div style="font-size:0.8rem; margin-top: 6px;">Média geral de segurança</div>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-chart-line"></i> MÉDIA DE CRÍTICAS</h3>
+                <div class="stat-number">{{ metrics.avg_critical }}</div>
+                <div style="font-size:0.8rem; margin-top: 6px;">Por verificação</div>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-chart-pie"></i> SITES SEGUROS</h3>
+                <div class="stat-number">{{ metrics.scan_distribution.safe_percent }}%</div>
+                <div style="font-size:0.8rem; margin-top: 6px;">Score ≥ 80</div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3><i class="fas fa-chart-simple"></i> DISTRIBUIÇÃO DE SEGURANÇA</h3>
+                <div class="percent-row"><span>Seguros (≥80)</span> <strong>{{ metrics.scan_distribution.safe }}</strong></div>
+                <div class="percent-row"><span>Atenção (50-79)</span> <strong>{{ metrics.scan_distribution.medium }}</strong></div>
+                <div class="percent-row"><span>Críticos (&lt;50)</span> <strong>{{ metrics.scan_distribution.critical }}</strong></div>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-percent"></i> DISTRIBUIÇÃO PERCENTUAL</h3>
+                <div class="percent-row"><span>Seguros</span> <strong>{{ metrics.scan_distribution.safe_percent }}%</strong></div>
+                <div class="percent-row"><span>Atenção</span> <strong>{{ metrics.scan_distribution.medium_percent }}%</strong></div>
+                <div class="percent-row"><span>Críticos</span> <strong>{{ metrics.scan_distribution.critical_percent }}%</strong></div>
+            </div>
+            <div class="stat-card">
+                <h3><i class="fas fa-chart-line"></i> Últimos Scans</h3>
+                <div class="stat-number" style="font-size:1.5rem;">{{ metrics.recent_scans|length }} análises</div>
+                <div>Período: últimos scans realizados</div>
+            </div>
+        </div>
+
+        <div class="chart-row">
+            <div class="chart-box">
+                <h4 style="margin-bottom: 12px;"><i class="fas fa-chart-pie"></i> Distribuição de Vulnerabilidades</h4>
+                <canvas id="riskPieChart"></canvas>
+                <div style="text-align:center; margin-top: 10px; font-size:12px;">Base: dados reais dos scans</div>
+            </div>
+            <div class="chart-box">
+                <h4 style="margin-bottom: 12px;"><i class="fas fa-chart-line"></i> Tendência de Segurança</h4>
+                <canvas id="trendLineChart"></canvas>
+                <div style="text-align:center; margin-top: 10px; font-size:12px;">Índice de segurança (quanto maior, melhor)</div>
+            </div>
+        </div>
+
+        <div class="recent-list">
+            <h3 style="margin-bottom: 1rem;"><i class="fas fa-history"></i> Verificações Recentes</h3>
+            {% for scan in metrics.recent_scans %}
+            <div class="recent-item">
+                <span><i class="fas fa-globe"></i> {{ scan.url }}</span>
+                <span style="background: {% if scan.overall_score >= 80 %}#1f5a2e{% elif scan.overall_score >= 50 %}#1f2a48{% else %}#5a2a2a{% endif %}; padding: 4px 10px; border-radius: 20px;">
+                    Score: {{ scan.overall_score }} | 
+                    {% if scan.overall_score >= 80 %}Seguro
+                    {% elif scan.overall_score >= 50 %}Atenção
+                    {% else %}Crítico{% endif %}
+                </span>
+            </div>
+            {% else %}
+            <div class="recent-item">
+                <span><i class="fas fa-info-circle"></i> Nenhuma verificação realizada ainda</span>
+                <span style="background:#1f2a48; padding: 4px 10px; border-radius: 20px;">Faça seu primeiro scan!</span>
+            </div>
+            {% endfor %}
+        </div>
+        <div class="footer-note">
+            <i class="fas fa-chart-simple"></i> Gráficos com dados REAIS baseados nos scans realizados
+        </div>
+    </div>
+
+    <!-- SCANNER -->
+    <div id="page-scanner" class="page">
+        <div class="hero">
+            <h1><i class="fas fa-search"></i> Scanner de Segurança</h1>
+            <p>Análise completa com SSL, headers, vulnerabilidades, Nmap, Nikto e IA</p>
+            <div class="scanner-form">
+                <input type="url" id="url-input" class="url-input" placeholder="https://exemplo.gov.mz">
+                <button class="scan-btn" id="scan-button"><i class="fas fa-play"></i> Iniciar Verificação</button>
+            </div>
+        </div>
+        <div id="progress-container" class="progress-container">
+            <div class="progress-bar"><div id="progress" class="progress"></div></div>
+            <div id="progress-text" class="progress-text">Iniciando...</div>
+        </div>
+        <div id="results" class="results">
+            <div id="security-score" class="security-score"></div>
+            <div id="vulnerability-count" class="vulnerability-count"></div>
+            <div id="results-content"></div>
+            <div class="recommendations"><h3>Recomendações</h3><ul id="recommendations-list"></ul></div>
+            <button class="scan-btn" id="export-pdf-button" style="margin-top:20px;"><i class="fas fa-file-pdf"></i> Exportar PDF</button>
+            <button class="scan-btn" id="save-scan-button" style="margin-top:20px; margin-left:10px;"><i class="fas fa-save"></i> Salvar</button>
+        </div>
+    </div>
+
+    <!-- PENTEST -->
+    <div id="page-pentest" class="page">
+        <div class="hero">
+            <h1><i class="fas fa-fist-raised"></i> Teste de Penetração Real</h1>
+            <p>Testes ativos de segurança - Use APENAS em sistemas autorizados!</p>
+            <div style="background:#fff3cd; border-left:4px solid #ffc107; padding:15px; margin:20px 0; border-radius:8px; color:#856404;">
+                <strong><i class="fas fa-exclamation-triangle"></i> AVISO LEGAL</strong><br>Use APENAS em sistemas que você tem autorização explícita!
+            </div>
+            <div class="scanner-form">
+                <input type="text" id="pentest-target" class="url-input" placeholder="exemplo.gov.mz">
+                <button class="scan-btn" id="pentest-btn"><i class="fas fa-fist-raised"></i> Iniciar Pentest</button>
+            </div>
+            <label style="display:flex; align-items:center; gap:10px; margin-top:15px;">
+                <input type="checkbox" id="pentest-auth-checkbox"> <i class="fas fa-check-circle"></i> Confirmo que tenho autorização
+            </label>
+            <div id="pentest-progress" class="progress-container">
+                <div class="progress-bar"><div id="pentest-progress-bar" class="progress"></div></div>
+                <div id="pentest-progress-text" class="progress-text">Iniciando teste...</div>
+            </div>
+            <div id="pentest-results" class="results"></div>
+        </div>
+    </div>
+
+    <!-- HISTÓRICO -->
+    <div id="page-history" class="page">
+        <div class="history-section">
+            <h1><i class="fas fa-history"></i> Histórico de Verificações</h1>
+            <button class="scan-btn" id="refresh-history" style="margin-bottom:20px;"><i class="fas fa-sync-alt"></i> Atualizar</button>
+            <div id="history-list" class="history-list"></div>
+        </div>
+    </div>
+
+    <!-- RELATÓRIOS -->
+    <div id="page-reports" class="page">
+        <div class="hero">
+            <h1><i class="fas fa-file-alt"></i> Gerador de Relatórios</h1>
+            <div class="scanner-form">
+                <select id="report-scan-id" class="url-input">
+                    <option value="">Selecione uma verificação</option>
+                </select>
+                <button class="scan-btn" id="generate-report-btn"><i class="fas fa-file-pdf"></i> Gerar Relatório PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACADEMY - CyberShield Academy -->
+    <div id="page-academy" class="page">
+        <div class="hero">
+            <h1><i class="fas fa-graduation-cap"></i> CyberShield Academy</h1>
+            <p>Plataforma educacional de cibersegurança - Aprenda sobre proteção digital</p>
+        </div>
+
+        <div class="stats-grid" style="margin-bottom: 30px;">
+            <div class="stat-card" style="background: linear-gradient(135deg, #1a5276, #2874a6);">
+                <div class="stat-number" style="font-size: 1.8rem;"><i class="fas fa-graduation-cap"></i></div>
+                <div class="metric-label">Módulos Disponíveis</div>
+                <div style="font-size: 2rem; font-weight: bold;">6</div>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #1a5276, #2874a6);">
+                <div class="stat-number" style="font-size: 1.8rem;"><i class="fas fa-book"></i></div>
+                <div class="metric-label">Lições Completadas</div>
+                <div style="font-size: 2rem; font-weight: bold;" id="lessons-completed">0</div>
+            </div>
+            <div class="stat-card" style="background: linear-gradient(135deg, #1a5276, #2874a6);">
+                <div class="stat-number" style="font-size: 1.8rem;"><i class="fas fa-trophy"></i></div>
+                <div class="metric-label">Pontos de Conhecimento</div>
+                <div style="font-size: 2rem; font-weight: bold;" id="knowledge-points">0</div>
+            </div>
+        </div>
+
+        <div class="dashboard-charts" style="grid-template-columns: 1fr;">
+            <!-- Módulo 1 -->
+            <div class="chart-wrapper">
+                <h3><i class="fas fa-shield-alt"></i> Módulo 1: Fundamentos de Segurança da Informação</h3>
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <div class="lesson-card" onclick="toggleLesson('lesson1')" style="background: #f8f9fa; border-radius: 12px; padding: 15px; cursor: pointer; border-left: 4px solid #3498db;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span><strong>Lição 1.1:</strong> O que é Segurança da Informação?</span>
+                            <span class="lesson-status" id="status-lesson1" style="color: #95a5a6;">Não iniciado</span>
+                        </div>
+                        <div id="content-lesson1" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid #e0e0e0;">
+                            <p><strong>Introdução:</strong> Segurança da Informação é a prática de proteger informações contra acesso não autorizado, uso indevido, divulgação, interrupção, modificação ou destruição.</p>
+                            <p><strong>Princípios fundamentais (Tríade CID):</strong></p>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li><i class="fas fa-lock"></i> <strong>Confidencialidade</strong> - Garantir que apenas pessoas autorizadas tenham acesso à informação</li>
+                                <li><i class="fas fa-check-circle"></i> <strong>Integridade</strong> - Assegurar que a informação não seja alterada de forma não autorizada</li>
+                                <li><i class="fas fa-chart-line"></i> <strong>Disponibilidade</strong> - Garantir que a informação esteja disponível quando necessário</li>
+                            </ul>
+                            <button onclick="completeLesson('lesson1', 'Lição 1.1')" style="margin-top: 15px; background: #27ae60; color: white; border: none; padding: 8px 20px; border-radius: 6px; cursor: pointer;"><i class="fas fa-check"></i> Marcar como concluída</button>
+                        </div>
+                    </div>
+
+                    <div class="lesson-card" onclick="toggleLesson('lesson2')" style="background: #f8f9fa; border-radius: 12px; padding: 15px; cursor: pointer; border-left: 4px solid #3498db;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span><strong>Lição 1.2:</strong> Tipos de Ameaças Cibernéticas</span>
+                            <span class="lesson-status" id="status-lesson2" style="color: #95a5a6;">Não iniciado</span>
+                        </div>
+                        <div id="content-lesson2" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid #e0e0e0;">
+                            <p><strong>Principais ameaças:</strong></p>
+                            <ul style="margin-left: 20px;">
+                                <li><i class="fas fa-bug"></i> <strong>Malware</strong> - Software malicioso (vírus, worms, trojans, ransomware)</li>
+                                <li><i class="fas fa-fish"></i> <strong>Phishing</strong> - Tentativas de obter informações sensíveis através de engano</li>
+                                <li><i class="fas fa-ban"></i> <strong>DDoS</strong> - Ataques de negação de serviço distribuído</li>
+                                <li><i class="fas fa-key"></i> <strong>Ataques de Força Bruta</strong> - Tentativas repetidas de adivinhar senhas</li>
+                                <li><i class="fas fa-users"></i> <strong>Engenharia Social</strong> - Manipulação psicológica para obter informações</li>
+                            </ul>
+                            <button onclick="completeLesson('lesson2', 'Lição 1.2')" style="margin-top: 15px; background: #27ae60; color: white; border: none; padding: 8px 20px; border-radius: 6px; cursor: pointer;"><i class="fas fa-check"></i> Marcar como concluída</button>
+                        </div>
+                    </div>
+
+                    <div class="lesson-card" onclick="toggleLesson('lesson3')" style="background: #f8f9fa; border-radius: 12px; padding: 15px; cursor: pointer; border-left: 4px solid #3498db;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span><strong>Lição 1.3:</strong> Boas Práticas de Segurança</span>
+                            <span class="lesson-status" id="status-lesson3" style="color: #95a5a6;">Não iniciado</span>
+                        </div>
+                        <div id="content-lesson3" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid #e0e0e0;">
+                            <p><strong>Boas práticas essenciais:</strong></p>
+                            <ul style="margin-left: 20px;">
+                                <li>Usar senhas fortes e únicas para cada serviço</li>
+                                <li>Ativar autenticação de dois fatores (2FA)</li>
+                                <li>Manter softwares e sistemas atualizados</li>
+                                <li>Não clicar em links suspeitos</li>
+                                <li>Fazer backup regular dos dados importantes</li>
+                                <li>Utilizar redes VPN em Wi-Fi públicos</li>
+                            </ul>
+                            <button onclick="completeLesson('lesson3', 'Lição 1.3')" style="margin-top: 15px; background: #27ae60; color: white; border: none; padding: 8px 20px; border-radius: 6px; cursor: pointer;"><i class="fas fa-check"></i> Marcar como concluída</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Módulo 2 -->
+            <div class="chart-wrapper" style="margin-top: 20px;">
+                <h3><i class="fas fa-tools"></i> Módulo 2: Ferramentas de Segurança</h3>
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <div class="lesson-card" onclick="toggleLesson('lesson4')" style="background: #f8f9fa; border-radius: 12px; padding: 15px; cursor: pointer; border-left: 4px solid #e67e22;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span><strong>Ferramenta 2.1:</strong> NMAP - Mapeamento de Redes</span>
+                            <span class="lesson-status" id="status-lesson4" style="color: #95a5a6;">Não iniciado</span>
+                        </div>
+                        <div id="content-lesson4" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid #e0e0e0;">
+                            <p><strong>O que é Nmap?</strong> Nmap (Network Mapper) é uma ferramenta de código aberto para descoberta de rede e auditoria de segurança.</p>
+                            <p><strong>Funcionalidades principais:</strong></p>
+                            <ul style="margin-left: 20px;">
+                                <li>Descoberta de hosts na rede</li>
+                                <li>Scanner de portas abertas</li>
+                                <li>Detecção de sistemas operacionais</li>
+                                <li>Identificação de versões de serviços</li>
+                            </ul>
+                            <button onclick="completeLesson('lesson4', 'Ferramenta 2.1 - Nmap')" style="margin-top: 15px; background: #27ae60; color: white; border: none; padding: 8px 20px; border-radius: 6px; cursor: pointer;"><i class="fas fa-check"></i> Marcar como concluída</button>
+                        </div>
+                    </div>
+
+                    <div class="lesson-card" onclick="toggleLesson('lesson5')" style="background: #f8f9fa; border-radius: 12px; padding: 15px; cursor: pointer; border-left: 4px solid #e67e22;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span><strong>Ferramenta 2.2:</strong> SSL/TLS - Certificados Digitais</span>
+                            <span class="lesson-status" id="status-lesson5" style="color: #95a5a6;">Não iniciado</span>
+                        </div>
+                        <div id="content-lesson5" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid #e0e0e0;">
+                            <p><strong>O que é SSL/TLS?</strong> São protocolos de segurança que criptografam a comunicação entre navegador e servidor.</p>
+                            <p><strong>Importância do SSL:</strong></p>
+                            <ul style="margin-left: 20px;">
+                                <li><i class="fas fa-lock"></i> Criptografa dados sensíveis</li>
+                                <li><i class="fas fa-id-card"></i> Autentica a identidade do servidor</li>
+                                <li><i class="fas fa-shield-alt"></i> Protege contra ataques Man-in-the-Middle</li>
+                            </ul>
+                            <button onclick="completeLesson('lesson5', 'Ferramenta 2.2 - SSL/TLS')" style="margin-top: 15px; background: #27ae60; color: white; border: none; padding: 8px 20px; border-radius: 6px; cursor: pointer;"><i class="fas fa-check"></i> Marcar como concluída</button>
+                        </div>
+                    </div>
+
+                    <div class="lesson-card" onclick="toggleLesson('lesson6')" style="background: #f8f9fa; border-radius: 12px; padding: 15px; cursor: pointer; border-left: 4px solid #e67e22;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span><strong>Ferramenta 2.3:</strong> Headers de Segurança HTTP</span>
+                            <span class="lesson-status" id="status-lesson6" style="color: #95a5a6;">Não iniciado</span>
+                        </div>
+                        <div id="content-lesson6" style="display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid #e0e0e0;">
+                            <p><strong>Headers importantes:</strong></p>
+                            <ul style="margin-left: 20px;">
+                                <li><strong>HSTS:</strong> Força conexão HTTPS</li>
+                                <li><strong>CSP:</strong> Previne ataques XSS</li>
+                                <li><strong>X-Frame-Options:</strong> Protege contra Clickjacking</li>
+                            </ul>
+                            <button onclick="completeLesson('lesson6', 'Ferramenta 2.3 - Headers')" style="margin-top: 15px; background: #27ae60; color: white; border: none; padding: 8px 20px; border-radius: 6px; cursor: pointer;"><i class="fas fa-check"></i> Marcar como concluída</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Glossário -->
+            <div class="chart-wrapper" style="margin-top: 20px;">
+                <h3><i class="fas fa-book"></i> Glossário de Segurança</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px;">
+                    <div style="background: #f8f9fa; border-radius: 10px; padding: 12px;">
+                        <strong><i class="fas fa-lock"></i> Criptografia</strong>
+                        <p style="font-size: 12px; margin-top: 5px;">Processo de codificar informações para que apenas pessoas autorizadas possam lê-las.</p>
+                    </div>
+                    <div style="background: #f8f9fa; border-radius: 10px; padding: 12px;">
+                        <strong><i class="fas fa-fish"></i> Phishing</strong>
+                        <p style="font-size: 12px; margin-top: 5px;">Tentativa de obter informações sensíveis através de mensagens fraudulentas.</p>
+                    </div>
+                    <div style="background: #f8f9fa; border-radius: 10px; padding: 12px;">
+                        <strong><i class="fas fa-bug"></i> Ransomware</strong>
+                        <p style="font-size: 12px; margin-top: 5px;">Malware que bloqueia o acesso aos dados e exige resgate.</p>
+                    </div>
+                    <div style="background: #f8f9fa; border-radius: 10px; padding: 12px;">
+                        <strong><i class="fas fa-firewall"></i> Firewall</strong>
+                        <p style="font-size: 12px; margin-top: 5px;">Sistema que monitora e controla o tráfego de rede.</p>
+                    </div>
+                    <div style="background: #f8f9fa; border-radius: 10px; padding: 12px;">
+                        <strong><i class="fas fa-key"></i> 2FA</strong>
+                        <p style="font-size: 12px; margin-top: 5px;">Autenticação de dois fatores - camada extra de segurança.</p>
+                    </div>
+                    <div style="background: #f8f9fa; border-radius: 10px; padding: 12px;">
+                        <strong><i class="fas fa-globe"></i> VPN</strong>
+                        <p style="font-size: 12px; margin-top: 5px;">Rede Privada Virtual - conexão segura e criptografada.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==================== MENU LATERAL ====================
+    const menuBtn = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const navItems = document.querySelectorAll('.nav-item');
+    const pages = document.querySelectorAll('.page');
+
+    function openMenu() {
+        sidebar.classList.add('open');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+        sidebar.classList.remove('open');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    if (menuBtn) {
+        menuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (sidebar.classList.contains('open')) closeMenu();
+            else openMenu();
+        });
+    }
+
+    if (overlay) overlay.addEventListener('click', closeMenu);
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar.classList.contains('open')) closeMenu();
+    });
+
+    // Navegação
+    navItems.forEach(item => {
+        item.addEventListener('click', () => {
+            const pageId = item.getAttribute('data-page');
+            navItems.forEach(nav => nav.classList.remove('active'));
+            item.classList.add('active');
+            pages.forEach(page => page.classList.remove('active'));
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) targetPage.classList.add('active');
+            if (window.innerWidth <= 768) closeMenu();
+        });
+    });
+
+    // ==================== GRÁFICOS DINÂMICOS ====================
+    const safePercent = {{ metrics.scan_distribution.safe_percent }};
+    const mediumPercent = {{ metrics.scan_distribution.medium_percent }};
+    const criticalPercent = {{ metrics.scan_distribution.critical_percent }};
+
+    const trendLabels = {{ metrics.trend.labels | tojson }};
+    const trendScores = {{ metrics.trend.scores | tojson }};
+
+    // Gráfico de Pizza
+    const pieCtx = document.getElementById('riskPieChart').getContext('2d');
+    new Chart(pieCtx, {
+        type: 'pie',
+        data: {
+            labels: [`Seguros (${safePercent}%)`, `Atenção (${mediumPercent}%)`, `Críticos (${criticalPercent}%)`],
+            datasets: [{
+                data: [safePercent, mediumPercent, criticalPercent],
+                backgroundColor: ['#2b9348', '#f4a261', '#e63946'],
+                borderColor: '#0f1425',
+                borderWidth: 2
+            }]
+        },
+        options: { 
+            responsive: true, 
+            plugins: { 
+                legend: { position: 'bottom', labels: { color: '#d1dbf5' } },
+                tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${ctx.raw}%` } }
+            } 
+        }
+    });
+
+    // Gráfico de Linha
+    const lineCtx = document.getElementById('trendLineChart').getContext('2d');
+    new Chart(lineCtx, {
+        type: 'line',
+        data: {
+            labels: trendLabels.length > 0 ? trendLabels : ['Sem dados', 'Realize', 'scans', 'para', 'ver'],
+            datasets: [{
+                label: 'Score de Segurança',
+                data: trendScores.length > 0 ? trendScores : [0, 0, 0, 0, 0],
+                borderColor: '#3b82f6',
+                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                borderWidth: 3,
+                pointBackgroundColor: '#facc15',
+                pointBorderColor: '#0a0e1a',
+                pointRadius: 6,
+                pointHoverRadius: 8,
+                tension: 0.3,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                tooltip: { callbacks: { label: (ctx) => `Score: ${ctx.raw} pontos` } },
+                legend: { labels: { color: '#cbd5f0' } }
+            },
+            scales: {
+                y: { 
+                    title: { display: true, text: 'Score de Segurança', color: '#a5b4fc' },
+                    min: 0, max: 100,
+                    grid: { color: '#1e2a47' },
+                    ticks: { color: '#b9c7f0' }
+                },
+                x: { 
+                    title: { display: true, text: 'Data do Scan', color: '#a5b4fc' },
+                    ticks: { color: '#cbd5f0' }
+                }
+            }
+        }
+    });
+
+    // ==================== FUNÇÃO DE LOGOUT ====================
+    function logout() {
+        if (confirm('Tem certeza que deseja sair do sistema?')) {
+            fetch('/api/logout', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = '/login';
+                } else {
+                    window.location.href = '/login';
+                }
+            })
+            .catch(error => {
+                console.error('Erro ao fazer logout:', error);
+                window.location.href = '/login';
+            });
+        }
+    }
+
+    // ==================== ACADEMY FUNCTIONS ====================
+    let completedLessons = JSON.parse(localStorage.getItem('cybershield_lessons') || '[]');
+    let knowledgePoints = parseInt(localStorage.getItem('cybershield_points') || '0');
+
+    function updateAcademyStats() {
+        const lessonsSpan = document.getElementById('lessons-completed');
+        const pointsSpan = document.getElementById('knowledge-points');
+        if (lessonsSpan) lessonsSpan.textContent = completedLessons.length;
+        if (pointsSpan) pointsSpan.textContent = knowledgePoints;
+        
+        const allLessons = ['lesson1', 'lesson2', 'lesson3', 'lesson4', 'lesson5', 'lesson6'];
+        allLessons.forEach(lessonId => {
+            const statusSpan = document.getElementById(`status-${lessonId}`);
+            if (statusSpan) {
+                if (completedLessons.includes(lessonId)) {
+                    statusSpan.innerHTML = '<i class="fas fa-check-circle"></i> Concluída';
+                    statusSpan.style.color = '#27ae60';
+                } else {
+                    statusSpan.innerHTML = '<i class="fas fa-book"></i> Não iniciado';
+                    statusSpan.style.color = '#95a5a6';
+                }
+            }
+        });
+    }
+
+    function toggleLesson(lessonId) {
+        const content = document.getElementById(`content-${lessonId}`);
+        if (content) {
+            if (content.style.display === 'none' || content.style.display === '') {
+                content.style.display = 'block';
+            } else {
+                content.style.display = 'none';
+            }
+        }
+    }
+
+    function completeLesson(lessonId, lessonName) {
+        if (!completedLessons.includes(lessonId)) {
+            completedLessons.push(lessonId);
+            knowledgePoints += 10;
+            localStorage.setItem('cybershield_lessons', JSON.stringify(completedLessons));
+            localStorage.setItem('cybershield_points', knowledgePoints);
+            updateAcademyStats();
+            showAlert(`Parabéns! Você completou ${lessonName} e ganhou 10 pontos!`, 'success');
+            
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '6px';
+                confetti.style.height = '6px';
+                confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-10px';
+                confetti.style.zIndex = '9999';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.animation = `fall ${Math.random() * 2 + 1}s linear forwards`;
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 2000);
+            }
+        } else {
+            showAlert(`Você já completou esta lição!`, 'info');
+        }
+    }
+
+    function showAlert(message, type) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type}`;
+        alertDiv.style.cssText = `
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            color: white;
+            font-weight: 500;
+            z-index: 10000;
+            animation: slideIn 0.3s ease;
+            background: ${type === 'success' ? '#27ae60' : type === 'error' ? '#e74c3c' : type === 'warning' ? '#f39c12' : '#3498db'};
+        `;
+        alertDiv.innerHTML = message;
+        document.body.appendChild(alertDiv);
+        setTimeout(() => {
+            alertDiv.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => alertDiv.remove(), 300);
+        }, 3000);
+    }
+
+    // Adicionar estilo de confete
+    if (!document.querySelector('#confetti-style')) {
+        const styleSheet = document.createElement("style");
+        styleSheet.id = 'confetti-style';
+        styleSheet.textContent = `
+            @keyframes fall {
+                to {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+    }
+
+    // Inicializar Academy
+    updateAcademyStats();
+
+    console.log('Dashboard carregado com dados REAIS!');
+    console.log(`Total de scans: {{ metrics.total_scans }}`);
+    console.log(`Score médio: {{ metrics.avg_score }}`);
+    console.log(`Distribuição: Seguros ${safePercent}%, Atenção ${mediumPercent}%, Críticos ${criticalPercent}%`);
+</script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
